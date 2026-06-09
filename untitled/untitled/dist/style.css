@@ -1,0 +1,384 @@
+html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Prompt',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffe4ef,#fff7fb);
+overflow:hidden;
+color:#444;
+}
+
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+text-align:center;
+}
+
+.active{
+display:flex;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+max-width:500px;
+width:90%;
+}
+
+h1{
+color:#ff4d8d;
+margin-bottom:15px;
+}
+
+button{
+padding:14px 25px;
+border:none;
+border-radius:50px;
+background:#ff4d8d;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:15px;
+}
+
+.story{
+position:relative;
+width:320px;
+height:420px;
+margin:auto;
+overflow:hidden;
+border-radius:20px;
+margin-top:20px;
+}
+
+.story img{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0;
+transition:1s;
+}
+
+.story img.active{
+opacity:1;
+}
+
+#typeText{
+white-space:pre-line;
+line-height:1.8;
+font-size:18px;
+min-height:250px;
+}
+
+.heart{
+position:fixed;
+top:-20px;
+animation:fall linear forwards;
+pointer-events:none;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+.big{
+font-size:35px;
+font-weight:bold;
+color:#ff4d8d;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+
+<div class="card">
+
+<h1>🎂 สุขสันต์วันเกิดคุณอุ้ม 🎂</h1>
+
+<p>
+Hope you enjoy your special day.
+<br>
+May all your dreams come true!
+
+ ❤️
+</p>
+
+<button onclick="next(2)">
+💌 กดให้หน่อย
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+
+<div class="card">
+
+<h1>🔍 เจ้าของวันเกิดเกิดวันอะไร</h1>
+
+<p>กดให้ถูกเพราะคนทำขี้ลืม ขอโทษคับ</p>
+
+<button onclick="wrong()">
+27
+</button>
+
+<button onclick="next(3)">
+23 🎂
+</button>
+
+<button onclick="wrong()">
+26
+</button>
+
+<p id="wrongText"></p>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+
+<div class="card">
+
+<h1>📸 ขอให้มีแต่สิ่งดี ๆ เกิดขึ้นนะ
+
+ ❤️</h1>
+
+<div class="story">
+
+<img src="https://tenor.com/jrDzYO11T9X.gif" class="slide active">
+<img src="img2.jpg" class="slide">
+<img src="img3.jpg" class="slide">
+<img src="img4.jpg" class="slide">
+<img src="img5.jpg" class="slide">
+
+</div>
+
+<button onclick="next(4)">
+❤️ สุดท้ายละกดเร็ว
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+
+<div class="card">
+
+<h1>💖 คิดถึงนะค่าบ</h1>
+
+<div id="typeText"></div>
+
+<button onclick="next(5)">
+💌 เปิดจดหมายลับ
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+
+<div class="card">
+
+<h1>💌 จดหมายลับ</h1>
+
+<p style="line-height:2">
+
+ถึงคนเก่ง ❤️
+
+สุขสันต์วันเกิดนะ
+
+ขอให้ปีนี้เป็นปีที่ดี
+
+มีความสุขเยอะๆ
+
+ยิ้มเยอะๆ
+
+เหนื่อยน้อยลง
+
+สมหวังในทุกเรื่อง
+
+ขอบคุณที่เข้ามาเป็นความสุขของเรา
+
+ขอให้ปัญหาที่เจอเป็นเรื่องเล็ก 🤏
+
+แต่ก็ยังเป็นคนโปรดเสมอ
+
+รักนะ ❤️
+
+</p>
+
+<button onclick="next(6)">
+🤗 รับกอด
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="p6">
+
+<div class="big">
+
+❤️ HAPPY BIRTHDAY ❤️
+
+<br><br>
+
++999 ความรวยยย
+
+<br>
+
++999 ความสุขขข
+
+<br>
+
++999 ความน่ารักกก
+
+</div>
+
+</div>
+
+<script>
+
+function next(page){
+
+document.querySelectorAll(".page")
+.forEach(p=>p.classList.remove("active"));
+
+document.getElementById("p"+page)
+.classList.add("active");
+
+if(page===4){
+typeWriter();
+}
+
+}
+
+function wrong(){
+
+document.getElementById("wrongText")
+.innerHTML="❌ ยังไม่ใช่นะ ลองใหม่ 😆";
+
+}
+
+const slides=document.querySelectorAll(".slide");
+
+let current=0;
+
+setInterval(()=>{
+
+slides[current].classList.remove("active");
+
+current++;
+
+if(current>=slides.length){
+current=0;
+}
+
+slides[current].classList.add("active");
+
+},3000);
+
+const msg=
+
+`สุขสันต์วันเกิดนะ ❤️
+
+ขอให้ปีนี้เป็นปีที่ดี
+
+มีความสุขมากขึ้นทุกวัน
+
+ยิ้มเยอะๆ
+
+เหนื่อยน้อยลง
+
+สมหวังในทุกเรื่อง
+
+ขอบคุณที่อยู่ข้างกันเสมอ 💕`;
+
+let i=0;
+
+function typeWriter(){
+
+if(i>0) return;
+
+function typing(){
+
+if(i<msg.length){
+
+document.getElementById("typeText")
+.innerHTML+=msg.charAt(i);
+
+i++;
+
+setTimeout(typing,40);
+
+}
+
+}
+
+typing();
+
+}
+
+function createHeart(){
+
+const h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="💖";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=
+(15+Math.random()*20)+"px";
+
+h.style.animationDuration=
+(3+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},7000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
